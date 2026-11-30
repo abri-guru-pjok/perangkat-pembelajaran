@@ -19,7 +19,7 @@ nav button{display:block;width:100%;text-align:left;background:none;border:0;col
 nav button:hover{background:#ffffff1f}
 nav button.on{background:var(--gold);color:#201a00;font-weight:700}
 .side-foot{padding:12px;font-size:12px;border-top:1px solid #ffffff30}
-.status{opacity:.85;margin-bottom:6px}
+.status{display:none}
 .main{flex:1;padding:20px;min-width:0}
 .burger{display:none;margin-bottom:10px}
 h1{margin:0 0 4px;color:var(--navy)}
@@ -79,7 +79,7 @@ textarea{min-height:80px}
 </head>
 <body>
 <button id="fsBtn" class="fs-btn" type="button" title="Mode layar penuh">⛶ Layar Penuh</button>
-<div id="auth" class="auth hidden"></div>
+<div id="auth" class="auth"></div>
 <div class="auth-copy">Hak Cipta &copy; <b>I Wayan Abriana Karya, S.Pd.</b></div>
 <div id="app" class="app">
   <aside class="side">
@@ -658,7 +658,7 @@ function render() {
   $('#kelasSel').innerHTML = [1, 2, 3, 4, 5, 6].map(k => `<option value="${k}" ${String(S.kelasAktif) === String(k) ? 'selected' : ''}>Kelas ${k} (Fase ${faseOf(k)})</option>`).join('');
   $('#kelasSel').onchange = e => switchKelas(e.target.value);
   $('#view').innerHTML = VIEWS[cur]();
-  $('#who').innerHTML = user ? `${esc(user.email)} <button class="btn" data-act="logout">Keluar</button>` : (hasSB ? '' : 'Mode lokal (Supabase belum diatur)');
+  $('#who').innerHTML = user ? `<button class="btn" data-act="logout">Keluar</button>` : '';
   if (DOCS[cur]) gen(cur);
   if (cur === 'kaldik') kalRefresh();
 }
@@ -720,8 +720,8 @@ async function boot() {
   if (sb) {
     const { data } = await sb.auth.getSession(); user = data.session?.user || null;
     if (!user) return showAuth();
-    $('#auth').classList.add('hidden');
   }
+  $('#auth').classList.add('hidden');
   loadLocal(); await loadRemote(); S.kelasAktif = String(S.cp.kelas); setStatus(sb ? '☁️ Terhubung ke Supabase' : '💾 Mode lokal'); render();
 }
 boot();
